@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dummy Name - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* -------------------------------------- */
+        /* CSS STYLES START HERE */
+        /* -------------------------------------- */
+
+        /* Basic Resets & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after { /* Underline effect for headings */
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background-color: #FF7043; /* Accent color */
+            border-radius: 2px;
+        }
+
+        .bg-light {
+            background-color: #fff;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #FF7043;
+            color: #fff;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #e65224;
+            transform: translateY(-3px);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0,0,0,0.7); /* Semi-transparent */
+            color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo a {
+            color: #fff;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #FF7043;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            /* Replace 'hero-bg.jpg' with an actual image URL or use a color/gradient */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), #333 no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+
+        .hero-content .text-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-content .text-content p {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .hero-content .text-content h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            color: #FF7043;
+        }
+
+        .hero-content .text-content h2 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        .hero-content .image-content {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-content .image-content img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #FF7043;
+            box-shadow: 0 0 20px rgba(255,112,67,0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #FF7043;
+            transform: translateY(-5px);
+        }
+
+        /* About Section */
+        #about ul {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        #about ul li {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            font-size: 1.1em;
+        }
+
+        /* Education & Experience Items */
+        .education-item, .experience-item {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .education-item:hover, .experience-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .education-item h3, .experience-item h3 {
+            color: #FF7043;
+            margin-bottom: 10px;
+        }
+
+        .experience-item ul {
+            list-style-type: disc;
+            padding-left: 20px;
+            margin-top: 15px;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .skill-category {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .skill-category h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category ul li {
+            background-color: #eee;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .skill-category ul li:hover {
+            background-color: #FF7043;
+            color: #fff;
+        }
+
+        /* Project Grid (Portfolio) */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-item {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .project-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .project-item h3 {
+            color: #FF7043;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .project-item p {
+            color: #555;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+            font-size: 1.1em;
+        }
+
+        .contact-details p {
+            margin-bottom: 10px;
+        }
+
+        .contact-details i {
+            color: #FF7043;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        /* Fade-in Animation Classes (needs JS to trigger) */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                padding-top: 120px;
+            }
+            .hero-content .text-content {
+                text-align: center;
+            }
+            .hero-content .image-content {
+                text-align: center;
+            }
+            .hero-content .text-content h1 {
+                font-size: 3em;
+            }
+            .hero-content .text-content h2 {
+                font-size: 1.5em;
+            }
+            .hero-content .image-content img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .skills-grid, .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -------------------------------------- */
+        /* CSS STYLES END HERE */
+        /* -------------------------------------- */
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="#">HIRAL MISTRY</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="container hero-content">
+            <div class="text-content fade-in">
+                <p>Hello, I'm</p>
+                <h1>Hiral Mistry</h1>
+                <h2>Software Engineer</h2>
+                <div class="social-links">
+                    
+                   
+                </div>
+                <a href="#contact" class="btn">Hire Me For Your Projects</a>
+            </div>
+            <div class="image-content fade-in">
+                <img src="your-image.jpg" alt="Dummy Name Profile Picture">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container fade-in">
+            <h2>About Me</h2>
+            <p>
+                I am <b>Hiral Mistry</b>>, a passionate and faster learner software engineer with a strong interest in learning new software languages and leading teams. I possess good communication skills and a solid background in various technologies.
+            </p>
+            <ul>
+                <li><strong>Name:</strong> Hiral Mistry</li>
+                <li><strong>Email:</strong> mhiral233@gmail.com</li>
+                <li><strong>Phone:</strong> +91 9925554545</li>
+                <li><strong>Address:</strong> Anand</li>
+                <li><strong>Languages Known:</strong> English, Hindi, Gujarati</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="education" class="section bg-light">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-item fade-in">
+                <h3>Master of Computer Applications (MCA)</h3>
+                <p>10.0 SPI</p>
+            </div>
+            <div class="education-item fade-in">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p>8.46 CGPA</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-item fade-in">
+                <h3>Software Engineer - Extendrum Infotech</h3>
+                <p>February 17, 2025 - Present</p>
+                <ul>
+                    <li>Developed 4 company products in <b>ASP.NET Console and Web with Power BI integration.</b></li>
+                    <li>Contributed to the "<b>Ron Business Game</b>" developed with <b>Angular</b>.</li>
+                    <li>Worked on "<b>Team CSC</b>" using <b>PowerApps, Power Automate, and SharePoint.</b></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2>My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3>Professional Skills</h3>
+                    <ul>
+                        <li>Faster learner</li>
+                        <li>Interesting to learn new software language</li>
+                        <li>Leadership</li>
+                        <li>Good communication</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>ASP.NET, HTML, CSS, SQL, SSMS</li>
+                        <li>PowerApps, Power BI, Power Automate, SharePoint</li>
+                        <li>Angular</li>
+                        <li>Graphics Designing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project-item fade-in">
+                    <h3>MCA Project: Health Care</h3>
+                    <p>Platform: <b>Android</b></p>
+                </div>
+                <div class="project-item fade-in">
+                    <h3>Amazon Clone</h3>
+                    <p>Platform: <b>React</b></p>
+                </div>
+                <div class="project-item fade-in">
+                    <h3>AIMIS Chatify</h3>
+                    <p>Platform: <b>Laravel</b></p>
+                </div>
+                <div class="project-item fade-in">
+                    <h3>Hostel Management System</h3>
+                    <p>Platform: <b>ASP.NET MVC</b></p>
+                </div>
+                 <div class="project-item fade-in">
+                    <h3>BAC Project: Mastermind Graphics Ordering System</h3>
+                    <p>Platform: <b>ASP.NET</b></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2>Get In Touch</h2>
+           
+            <div class="contact-details fade-in">
+                <p><i class="fas fa-map-marker-alt"></i> Anand</p>
+                <p><i class="fas fa-phone"></i> +91 9925554545</p>
+                <p><i class="fas fa-envelope"></i> mhira233@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Thank's for visite My protfolio.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --------------------------------------
+        // JAVASCRIPT FOR ANIMATIONS (Place at the end of the body)
+        // --------------------------------------
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate elements on scroll (triggers the .fade-in animation)
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Stop observing once visible to ensure the animation is one-time
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 }); // Trigger when 10% of the item is visible
+
+        // Observe all elements with the 'fade-in' class
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
